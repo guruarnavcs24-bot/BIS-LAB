@@ -1,0 +1,109 @@
+
+import random
+
+# Objective function
+def fitness(x):
+    return x ** 2
+
+# Parameters
+N = 10
+T = 30
+LB = -10
+UB = 10
+
+# Initialize wolves randomly
+wolves = [random.uniform(LB, UB) for _ in range(N)]
+
+# Main GWO loop
+for t in range(1, T + 1):
+
+    # Evaluate fitness of all wolves
+    wolves.sort(key=fitness)
+
+    # Select Alpha, Beta and Delta
+    alpha = wolves[0]
+    beta = wolves[1]
+    delta = wolves[2]
+
+    # Decrease parameter from 2 to 0
+    a = 2 - 2 * (t / T)
+
+    # Update position of each wolf
+    for i in range(N):
+
+        X = wolves[i]
+
+        # Generate random coefficients
+        r1, r2 = random.random(), random.random()
+        A1 = 2 * a * r1 - a
+        C1 = 2 * r2
+
+        r1, r2 = random.random(), random.random()
+        A2 = 2 * a * r1 - a
+        C2 = 2 * r2
+
+        r1, r2 = random.random(), random.random()
+        A3 = 2 * a * r1 - a
+        C3 = 2 * r2
+
+        # Calculate distances
+        D_alpha = abs(C1 * alpha - X)
+        D_beta = abs(C2 * beta - X)
+        D_delta = abs(C3 * delta - X)
+
+        # Calculate new positions
+        X1 = alpha - A1 * D_alpha
+        X2 = beta - A2 * D_beta
+        X3 = delta - A3 * D_delta
+
+        # Update wolf position
+        new_X = (X1 + X2 + X3) / 3
+
+        # Apply boundary limits
+        wolves[i] = max(LB, min(UB, new_X))
+
+    # Display best solution
+    best = min(wolves, key=fitness)
+    print("Iteration", t, "Best Solution =", best,
+          "Fitness =", fitness(best))
+
+# Final result
+best = min(wolves, key=fitness)
+
+print("\nBest Solution:", best)
+print("Best Fitness:", fitness(best))
+
+OUTPUT:
+Iteration 1 Best Solution = 0.2571924995906703 Fitness = 0.06614798184569695
+Iteration 2 Best Solution = -0.1491440097052772 Fitness = 0.022243935630967816
+Iteration 3 Best Solution = 0.08560923307225378 Fitness = 0.00732894078721947
+Iteration 4 Best Solution = -0.02904203107824266 Fitness = 0.0008434395691496124
+Iteration 5 Best Solution = -0.027999919957047023 Fitness = 0.0007839955176010402
+Iteration 6 Best Solution = 0.007207648449816191 Fitness = 5.195019617613774e-05
+Iteration 7 Best Solution = 0.0012070647997735999 Fitness = 1.4570054308524808e-06
+Iteration 8 Best Solution = 0.0009446287510147779 Fitness = 8.923234772437393e-07
+Iteration 9 Best Solution = 0.00027141462492585606 Fitness = 7.366589862364313e-08
+Iteration 10 Best Solution = -2.4617398316983344e-05 Fitness = 6.060162998970144e-10
+Iteration 11 Best Solution = 2.3523264917116945e-05 Fitness = 5.533439923608648e-10
+Iteration 12 Best Solution = 2.0916870023505944e-05 Fitness = 4.3751545158024155e-10
+Iteration 13 Best Solution = 2.2490004189630054e-05 Fitness = 5.058002884495774e-10
+Iteration 14 Best Solution = 3.478151245321493e-06 Fitness = 1.2097536085331453e-11
+Iteration 15 Best Solution = 4.227759104193528e-06 Fitness = 1.7873947043091262e-11
+Iteration 16 Best Solution = 2.826146550444758e-06 Fitness = 7.987104324590805e-12
+Iteration 17 Best Solution = 2.798510098017437e-06 Fitness = 7.831658768705565e-12
+Iteration 18 Best Solution = 2.5831774195404172e-06 Fitness = 6.6728055808234884e-12
+Iteration 19 Best Solution = 2.5014498365724857e-06 Fitness = 6.2572512848885154e-12
+Iteration 20 Best Solution = 2.2858042597840866e-06 Fitness = 5.2249011140470765e-12
+Iteration 21 Best Solution = 1.7999834472063418e-06 Fitness = 3.2399404102168255e-12
+Iteration 22 Best Solution = 1.5129498665768445e-06 Fitness = 2.2890172987748913e-12
+Iteration 23 Best Solution = 1.4327740720935157e-06 Fitness = 2.0528415416634347e-12
+Iteration 24 Best Solution = 1.3039767960205217e-06 Fitness = 1.7003554845599453e-12
+Iteration 25 Best Solution = 1.2009883856637932e-06 Fitness = 1.442373102499324e-12
+Iteration 26 Best Solution = 1.229683282102393e-06 Fitness = 1.5121209742821132e-12
+Iteration 27 Best Solution = 1.154293869213185e-06 Fitness = 1.3323943365031456e-12
+Iteration 28 Best Solution = 1.1775977578618236e-06 Fitness = 1.3867364793211941e-12
+Iteration 29 Best Solution = 1.1490771552886309e-06 Fitness = 1.3203783088062124e-12
+Iteration 30 Best Solution = 1.1568262139733446e-06 Fitness = 1.3382468893359024e-12
+
+Best Solution: 1.1568262139733446e-06
+Best Fitness: 1.3382468893359024e-12
